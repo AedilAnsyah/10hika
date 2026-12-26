@@ -1,0 +1,42 @@
+{
+  "name": "10hika",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "^22.23.5 || ^24.22.3 || >=26.13.1" },
+  "scripts": {
+    "dev": "next dev --webpack --hostname 127.0.0.1",
+    "build": "next build --webpack",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "payload": "payload",
+    "db:migrate": "payload migrate",
+    "db:demo": "tsx --env-file-if-exists=.env scripts/demo.ts",
+    "db:seed": "tsx --env-file-if-exists=.env scripts/seed.ts"
+  },
+  "dependencies": {
+    "@payloadcms/db-postgres": "3.97.0",
+    "@payloadcms/next": "3.97.0",
+    "@payloadcms/translations": "3.97.0",
+    "@payloadcms/richtext-lexical": "3.97.0",
+    "graphql": "16.13.1",
+    "next": "16.4.5",
+    "payload": "3.97.0",
+    "react": "19.2.9",
+    "react-dom": "19.2.9",
+    "sharp": "0.34.5"
+  },
+  "devDependencies": {
+    "@types/node": "24.0.0",
+    "@types/react": "19.2.0",
+    "@types/react-dom": "19.2.0",
+    "eslint": "9.39.4",
+    "eslint-config-next": "16.4.5",
+    "tsx": "4.21.0",
+    "typescript": "5.9.3"
+  }
+}
+
+
+

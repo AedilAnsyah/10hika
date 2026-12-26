@@ -1,0 +1,22 @@
+node_modules/
+.next/
+.env*
+!.env.example
+next-env.d.ts
+*.tsbuildinfo
+.local/
+.vercel/
+*.log
+*.zip
+
+# Local product notes, design prompts and assistant instructions
+/*.md
+!/README.md
+**/AGENTS.md
+**/CLAUDE.md
+**/GEMINI.md
+.agents/
+.codex/
+.claude/
+.cursor/
+/prototype/

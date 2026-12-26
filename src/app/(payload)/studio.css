@@ -1,0 +1,22 @@
+html[data-theme=light]{--theme-bg:#f7f7f2;--theme-text:#23364b;--theme-elevation-0:#fff;--theme-elevation-50:#eef1f2;--theme-elevation-100:#e3e9ec;--theme-elevation-150:#d3dde3;--theme-elevation-800:#334d66;--theme-elevation-1000:#20344c}
+html[data-theme=dark]{--theme-bg:#101822;--theme-text:#edf0f3;--theme-elevation-0:#14202d;--theme-elevation-50:#1a2634;--theme-elevation-100:#283646;--theme-elevation-150:#344354;--theme-elevation-1000:#edf0f3}
+.studio-brand,.mini-brand{font:42px/1 Georgia,serif;letter-spacing:-.065em;white-space:nowrap}
+.mini-brand{font-size:20px}
+.studio-brand span{font:500 12px system-ui;letter-spacing:.16em;text-transform:uppercase;margin-left:8px}
+.visit{display:inline-block;margin-top:22px;color:var(--theme-elevation-800);text-decoration:none}
+.welcome{border-radius:14px;background:linear-gradient(90deg,#10283ee8,#13294150),url('/sky-golden-hour.jpg') center 55%/cover;color:#fff;padding:clamp(22px,4vw,54px)}
+.welcome .studio-brand{font-size:30px}
+.welcome h1,.drafts h2,.dashboard .card-list__title,.collection-list__header h1{font:normal clamp(34px,4vw,56px)/1.14 Georgia,serif;letter-spacing:-.04em}
+.welcome h1{color:white;margin:24px 0;overflow-wrap:anywhere}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.desk .actions a{border:1px solid #ffffff8a;border-radius:30px;padding:11px 18px;text-decoration:none;background:#11263c63;color:white;font-weight:500}
+.desk .actions a:first-child,.desk .actions a:hover{background:#fff;color:#20344c}
+.desk{margin-bottom:32px}
+.drafts h2,.dashboard .card-list__title{font-size:28px;margin:26px 0 12px}
+.drafts a{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--theme-elevation-150);text-decoration:none}
+.drafts a:hover b{text-decoration:underline}
+.drafts span{width:4em}.drafts b{flex:1;overflow-wrap:anywhere}
+.drafts span,.drafts time{font-size:13px;color:var(--theme-elevation-700)}
+.dashboard .card{border-radius:10px}
+.template-default .btn,.login .btn{border-radius:24px}
+.field-type input:not([type=checkbox]),.field-type textarea{border-radius:7px}

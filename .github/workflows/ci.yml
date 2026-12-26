@@ -1,0 +1,36 @@
+name: Verify 10hika
+
+on: [push, pull_request]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: tenhika
+          POSTGRES_USER: tenhika
+          POSTGRES_PASSWORD: ci-only
+          POSTGRES_INITDB_ARGS: --encoding=UTF8
+        ports:
+          - 55432:5432
+        options: --health-cmd "pg_isready -U tenhika -d tenhika" --health-interval 5s --health-timeout 3s --health-retries 10
+    env:
+      DATABASE_URI: postgresql://tenhika:ci-only@127.0.0.1:55432/tenhika
+      NEXT_PUBLIC_SITE_URL: http://127.0.0.1:3000
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.24.0'
+          cache: npm
+      - run: echo "PAYLOAD_SECRET=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run db:migrate
+      - run: npm run db:seed
+      - run: npm run build
+      - run: node scripts/catalog-ci.mjs
