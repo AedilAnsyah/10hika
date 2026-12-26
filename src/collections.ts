@@ -13,7 +13,8 @@ export const Users: CollectionConfig = {
   hooks: {
     beforeValidate: [({data,req,operation})=>{
       if (hosted && operation==='create' && !req.user &&
-          (!process.env.OWNER_SETUP_CODE || data?.setupCode!==process.env.OWNER_SETUP_CODE))
+          (!process.env.OWNER_SETUP_CODE || typeof data?.setupCode!=='string' ||
+           data.setupCode.trim()!==process.env.OWNER_SETUP_CODE))
         throw new APIError('Kode aktivasi Owner tidak valid.',403)
       if(data) delete data.setupCode
       return data
@@ -25,7 +26,12 @@ export const Users: CollectionConfig = {
   fields: [
     { name: 'displayName', label: 'Nama', type: 'text', required: true },
     { name: 'setupCode', label:'Kode aktivasi Owner pertama',type:'text', virtual:true,
-      admin:{hidden:!hosted,condition:(_data,_sibling,{user})=>!user} },
+      admin:{
+        hidden:!hosted, readOnly:false, autoComplete:'off',
+        placeholder:'Tempel kode aktivasi',
+        description:'Wajib untuk akun pertama. Gunakan kode aktivasi yang diberikan saat penyiapan Studio.',
+        condition:(_data,_sibling,{user})=>!user,
+      } },
     { name: 'role', type: 'select', required: true, defaultValue: 'owner', options: ['owner'], admin: { readOnly: true } },
   ],
 }

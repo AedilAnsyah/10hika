@@ -30,6 +30,7 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run typecheck
+      - run: node --import tsx scripts/check-registration.mjs
       - run: npm run db:migrate
       - run: npm run db:seed
       - run: npm run build
